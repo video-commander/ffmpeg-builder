@@ -44,11 +44,14 @@ path = sys.argv[1]
 s = open(path).read()
 version = os.environ["TAG"].lstrip("v")
 
-new = re.sub(r'^(\s*)version "[^"]*"',
-             lambda m: f'{m.group(1)}version "{version}"', s, count=1, flags=re.M)
-if new == s:
-    sys.exit("[error] no version line replaced")
-s = new
+# brew audit rejects a version the URL already gives, and a rebuild tag's
+# suffix (9.0.3-1) is not in the archive name, so only a rebuild has the line.
+s = re.sub(r'^  version "[^"]*"\n', "", s, count=1, flags=re.M)
+if "-" in version:
+    s, n = re.subn(r'^  homepage .*\n',
+                   lambda m: f'{m.group(0)}  version "{version}"\n', s, count=1, flags=re.M)
+    if n != 1:
+        sys.exit("[error] no homepage line to put the version after")
 
 def arch_block(text, marker, url, sha):
     pattern = re.compile(
