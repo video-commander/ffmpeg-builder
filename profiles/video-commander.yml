@@ -1,6 +1,6 @@
 name: video-commander
 ffmpeg:
-  version: 9.0.1
+  version: 9.0.3
   enable_ffplay: false
   gpl: true
   nonfree: false   # flip to true when enabling fdk-aac

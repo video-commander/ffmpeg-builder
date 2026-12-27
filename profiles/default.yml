@@ -1,7 +1,7 @@
 name: default
 
 ffmpeg:
-  version: 9.0.1
+  version: 9.0.3
   enable_ffplay: false
   gpl: true
   nonfree: false         # no fdk-aac, fully redistributable GPL build
